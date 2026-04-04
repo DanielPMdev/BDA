@@ -1,0 +1,241 @@
+https://opster.com/guides/elasticsearch/search-apis/elasticsearch-match-multi-match-and-match-phrase-queries/
+https://www.elastic.co/guide/en/elasticsearch/reference/7.17/query-dsl.html
+https://www.elastic.co/es/videos/introducing-query-dsl
+https://logz.io/blog/elasticsearch-queries/
+
+GET /
+GET _cat/indices?v
+
+
+
+########################### Operaciones CRUD contra la AIP RESTfull ##############################
+## CREATE
+PUT productos/_doc/1
+{
+  "sku": 101,
+  "nombre": "teléfono celular",
+  "descripción": "Buen teléfono para cualquier situación.",
+  "precio": 1000.95
+}
+
+## READ
+GET productos/_doc/1
+
+## UPDATE
+POST productos/_update/1
+{
+  "doc":{"precio":9999.99}
+}
+
+## DELETE
+DELETE productos/_doc/1
+
+## CREATE después de eliminar el 1er producto, lo volvemos a insertar.
+PUT productos/_doc/1
+{
+  "sku": 101,
+  "nombre": "teléfono celular",
+  "descripción": "Buen teléfono para cualquier situación.",
+  "precio": 1000.95
+}
+
+## Consulta de la información / propiedades del índice.
+GET productos/
+
+########################### FIN Operaciones CRUD contra la AIP RESTfull ###########################
+
+
+
+########################### INSERTAR datos para la práctica ###########################
+PUT productos/_doc/2
+{
+  "sku": 102,
+  "nombre": "armario",
+  "descripción": "Un armario útil para todo lo que quiera guardar por eternidad. Guarde una raqueta o un traje, sus tenis de uso diario, guarde otra raqueta, no hay límite a los usos de este armario.",
+  "precio": 800.95
+}
+
+PUT productos/_doc/3
+{
+  "sku": 403,
+  "nombre": "raqueta de tenis",
+  "descripción": "Raqueta de tenis aprobada por los mejores torneos. Fácil de guardar en cualquier armario. El gran tenista Raúl Ramírez en una ocasión usó una de estas raquetas de tenis (o una muy parecida) cuando jugó con uno de sus sobrinos.",
+  "precio": 450.95
+}
+
+PUT productos/_doc/4
+{
+  "sku": 111,
+  "nombre": "tenis de uso diario",
+  "descripción": "Camine con confianza en pavimento, lodo, alfombras, madera, y mas con estos tenis de alta tecnología y de alta calidad."
+}
+
+PUT productos/_doc/5
+{
+  "sku": 334,
+  "nombre": "pintura de color de rosa",
+  "descripción": "A diario es posible el uso de esta pintura. Su uso es muy conveniente aun cuando su uso sea diario."
+}
+
+GET productos/_search
+# Nos devulve los 10 primeros resultados de un índice
+
+GET productos/_search
+{
+  "query": {
+    "match": {
+      "descripción" : "tenis de uso diario"
+    }
+  }
+}
+# Esta consulta ejecuta una consulta con una expresión lógica OR, por tanto me devuelve todos los documentos que contienen cualquiera de esas palabras
+
+GET productos/_search
+{
+  "query": {
+    "match": {
+      "descripción": {
+        "query": "tenis de uso diario",
+        "operator": "or"
+      }
+    }
+  }
+}
+
+GET productos/_search
+{
+  "query": {
+    "match": {
+      "descripción": {
+        "query": "tenis de uso diario",
+        "operator": "and"
+      }
+    }
+  }
+}
+
+
+GET productos/_search
+{
+  "query": {
+    "match": {
+      "descripción": {
+        "query": "tenis de uso diario",
+        "operator": "or",
+        "minimum_should_match": 2
+      }
+    }
+  }
+}
+=> Tipo de consulta: Se utiliza una consulta "match" para buscar documentos que coincidan con los términos especificados en el campo "descripción".
+=> Términos de búsqueda: La consulta busca documentos que contengan los términos "tenis", "de", "uso", "diario" en el campo "descripción".
+=> Operador lógico "or": Se especifica que al menos uno de los términos de búsqueda debe estar presente en el campo "descripción" para que un documento coincida. Esto significa que si un documento contiene al menos dos de los términos especificados, se considerará una coincidencia.
+=> minimum_should_match: Se especifica que al menos dos de los términos deben coincidir en el campo "descripción" para que el documento se considere una coincidencia. Esto garantiza que no todos los términos necesiten estar presentes, pero al menos dos de ellos deben estarlo para considerar el documento como una coincidencia.
+
+
+GET productos/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "descripción": "tenis de uso diario"
+          }
+        }
+      ],
+      "should": [
+        {
+          "match": {
+            "nombre": "tenis de uso diario"
+          }
+        }
+      ]
+    }
+  }
+}
+=> Consulta Bool: Se utiliza una consulta "bool" que permite combinar múltiples consultas booleanas juntas. En este caso, se utilizan las cláusulas "must" y "should".
+=> Cláusula "must": La cláusula "must" especifica que los documentos recuperados deben coincidir con todos los criterios especificados. En este caso, se utiliza una consulta "match" en el campo "descripción" para buscar documentos que contengan la frase "tenis de uso diario".
+=> Cláusula "should": La cláusula "should" especifica que los documentos que coincidan con los criterios especificados se considerarán más relevantes, pero no son obligatorios. En este caso, se utiliza una consulta "match" en el campo "nombre" para buscar documentos que contengan la frase "tenis de uso diario". Posicionará con mayor prioridad los resultados que contengan esa frase en el campo "nombre".
+
+OPERADORES BOOLEANOS DE DSL
+=> must es obligatoriedad añade condición como AND
+=> filter es para filtrar añade condición como AND
+=> must-not es negación añade condición como NOT para excluir resultados
+=> should
+  - actúa como OR cuando se usa solo
+  - da más prioridad a sus resultados cuando se usa con must
+=> boost, multiplica el _score por el valor de boost
+
+
+GET productos/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "descripción": "tenis de uso diario"
+          }
+        }
+      ],
+      "should": [
+        {
+          "match": {
+            "nombre": "tenis de uso diario"
+          }
+        },
+        {
+          "match_phrase": {
+            "nombre": "tenis de uso diario"
+          }
+        }
+      ]
+    }
+  }
+}
+El cuerpo de la consulta especifica el criterio de búsqueda:
+=> "query": { ... }: Indica que estás definiendo una consulta de búsqueda.
+=> "bool": { ... }: Utiliza una consulta booleana para combinar múltiples condiciones de búsqueda.
+      "must": [ ... ]: Especifica una lista de condiciones que deben cumplirse (operador lógico "AND").
+          "match": { ... }: Utiliza una consulta de coincidencia para buscar documentos que contengan la frase "tenis de uso diario" en el campo "descripción".
+      "should": [ ... ]: Especifica una lista de condiciones que son opcionales y se utilizarán para aumentar la relevancia de los documentos que las cumplan (operador lógico "OR").
+          "match": { ... }: Utiliza una consulta de coincidencia para buscar documentos que contengan la frase "tenis de uso diario" en el campo "nombre".
+          "match_phrase": { ... }: Utiliza una consulta de coincidencia de frase para buscar documentos que contengan la frase "tenis de uso diario" como una sola unidad en el campo "nombre".
+Esta consulta busca documentos en el índice "productos" que contengan la frase "tenis de uso diario" en el campo "descripción" y que también coincidan opcionalmente con esta frase en el campo "nombre". La diferencia con la anterior es que el segundo "should" también utiliza una coincidencia de frase para considerar la búsqueda de manera más exacta.
+
+# ¿Cómo debería de hacer para que no me aparezcan resultados de pintura raqueta o armario?
+GET productos/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "descripción": "tenis de uso diario"
+          }
+        }
+      ],
+      "should": [
+        {
+          "match": {
+            "nombre": "tenis de uso diario"
+          }
+        },
+        {
+          "match_phrase": {
+            "nombre": "tenis de uso diario"
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "match": {
+            "nombre": "pintura raqueta armario"
+          }
+        }
+      ]
+    }
+  }
+}
+

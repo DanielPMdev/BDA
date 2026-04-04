@@ -1,0 +1,8 @@
+{ "name":"Imma", "surname":" - Rius", "company":"ProveïdorA", "money":"300", "ip_address": "8.8.8.8", "fecha": "12-03-2026" }
+{ "name":"Joan", "surname":" - Garcia", "company":"ProveïdorB", "money":"150", "ip_address": "192.168.1.50", "fecha": "13-03-2026" }
+{ "name":"Maria", "surname":" - Lopez", "company":"ProveïdorA", "money":"-50", "ip_address": "145.2.34.56", "fecha": "13-03-2026" }
+{ "name":"Pere", "surname":" - Marti", "company":"ProveïdorC", "money":"200", "ip_address": "10.0.0.5", "fecha": "14-03-2026" }
+{ "message": "ERROR_TRANSACCION: El usuario [Anna-Ferrer] fallo_conexion timeout en la pasarela" }
+{ "name":"Carles", "surname":" - Soler", "company":"ProveïdorC", "money":"120", "ip_address": "84.12.34.56", "fecha": "14-03-2026" }
+{ "name":"RegistroCorrupto", "company":"Desconocida" }
+{ "name":"Marc", "surname":" - Puig", "company":"ProveïdorD", "money":"600", "ip_address": "8.8.4.4", "fecha": "15-03-2026" }

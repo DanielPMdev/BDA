@@ -1,0 +1,56 @@
+
+{
+  "description": "Ingest pipeline created by text structure finder",
+  "processors": [
+    {
+      "grok": {
+        "field": "message",
+        "patterns": [
+          "%{COMBINEDAPACHELOG}"
+        ]
+      }
+    },
+    {
+  "geoip": {
+    "field": "clientip",
+    "target_field": "geoip",
+    "ignore_missing": true
+  }
+},
+    
+    {
+      "date": {
+        "field": "timestamp",
+        "formats": [
+          "dd/MMM/yyyy:HH:mm:ss XX"
+        ]
+      }
+    },
+    {
+      "convert": {
+        "field": "bytes",
+        "type": "long",
+        "ignore_missing": true
+      }
+    },
+    {
+      "convert": {
+        "field": "httpversion",
+        "type": "double",
+        "ignore_missing": true
+      }
+    },
+    {
+      "convert": {
+        "field": "response",
+        "type": "long",
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "field": "timestamp"
+      }
+    }
+  ]
+}

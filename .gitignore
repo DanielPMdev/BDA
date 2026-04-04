@@ -1,0 +1,52 @@
+# Proyectos Privados (Excluidos)
+UD1_WebScrapping/WebScraping_Mercadona/
+UD1_WebScrapping/WebScraping_KnowEats/
+UD3_ElasticSearch/LibreriaArcana_ElasticSearch/
+
+# Credenciales y Seguridad
+UD3_ElasticSearch/Password Elastic
+.env
+
+# Temporal / Swap
+*.swp
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Virtual Environments
+venv/
+.venv/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

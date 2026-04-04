@@ -1,0 +1,7 @@
+
+cluster.name: mi-cluster-elasticsearch
+node.name: nodo-1
+network.host: 192.168.1.1
+http.port: 9200
+discovery.seed_hosts: ["192.168.1.1", "192.168.1.2", "192.168.1.3"]
+cluster.initial_master_nodes: ["nodo-1", "nodo-2", "nodo-3"]

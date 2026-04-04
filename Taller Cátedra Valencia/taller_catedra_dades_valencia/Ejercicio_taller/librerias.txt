@@ -1,0 +1,6 @@
+Pillow
+requests
+geopandas
+contextily
+matplotlib
+matplotlib-scalebar

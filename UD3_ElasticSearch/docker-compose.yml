@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  es01-test:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.29
+    container_name: es01-test
+    environment:
+      - discovery.type=single-node
+      - ELASTIC_CONTAINER=true
+    ports:
+      - "127.0.0.1:9200:9200/tcp"
+      - "127.0.0.1:9300:9300/tcp"
+    networks:
+      - elastic
+    logging:
+      driver: "json-file"
+
+  kib01-test:
+    image: docker.elastic.co/kibana/kibana:7.17.29
+    container_name: kib01-test
+    environment:
+      - ELASTICSEARCH_HOSTS=http://es01-test:9200
+      - ELASTIC_CONTAINER=true
+    ports:
+      - "127.0.0.1:5601:5601/tcp"
+    networks:
+      - elastic
+    depends_on:
+      - es01-test
+    logging:
+      driver: "json-file"
+
+networks:
+  elastic:
+    external: true
+    name: "elastic"
